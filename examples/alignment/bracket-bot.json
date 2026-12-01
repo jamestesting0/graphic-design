@@ -1,0 +1,157 @@
+{
+ "graphic": "Clan Capital bracket",
+ "format": "Bot export, 1672 \u00d7 941. Centres are the renderer's fixed coordinates.",
+ "profile": "Data and structure: the bracket encodes who advanced, so each plate is exact.",
+ "tolerance_px": 1,
+ "points": {
+  "qf1": [
+   404,
+   519
+  ],
+  "qf2": [
+   404,
+   568
+  ],
+  "qf3": [
+   404,
+   618
+  ],
+  "qf4": [
+   404,
+   667
+  ],
+  "qf5": [
+   404,
+   718
+  ],
+  "qf6": [
+   404,
+   769
+  ],
+  "qf7": [
+   404,
+   817
+  ],
+  "qf8": [
+   404,
+   866
+  ],
+  "sf1": [
+   691,
+   554
+  ],
+  "sf2": [
+   691,
+   651
+  ],
+  "sf3": [
+   691,
+   743
+  ],
+  "sf4": [
+   691,
+   838
+  ],
+  "final1": [
+   974,
+   612
+  ],
+  "final2": [
+   974,
+   784
+  ],
+  "champion1": [
+   1258,
+   664
+  ]
+ },
+ "checks": [
+  {
+   "name": "Quarterfinal plates share one column",
+   "same": [
+    "qf1",
+    "qf2",
+    "qf3",
+    "qf4",
+    "qf5",
+    "qf6",
+    "qf7",
+    "qf8"
+   ],
+   "axis": "x"
+  },
+  {
+   "name": "Semifinal plates share one column",
+   "same": [
+    "sf1",
+    "sf2",
+    "sf3",
+    "sf4"
+   ],
+   "axis": "x"
+  },
+  {
+   "name": "Semifinal 1 sits between its two quarterfinals",
+   "between": [
+    "qf1",
+    "qf2"
+   ],
+   "point": "sf1",
+   "axis": "y"
+  },
+  {
+   "name": "Semifinal 2 sits between its two quarterfinals",
+   "between": [
+    "qf3",
+    "qf4"
+   ],
+   "point": "sf2",
+   "axis": "y"
+  },
+  {
+   "name": "Semifinal 3 sits between its two quarterfinals",
+   "between": [
+    "qf5",
+    "qf6"
+   ],
+   "point": "sf3",
+   "axis": "y"
+  },
+  {
+   "name": "Semifinal 4 sits between its two quarterfinals",
+   "between": [
+    "qf7",
+    "qf8"
+   ],
+   "point": "sf4",
+   "axis": "y"
+  },
+  {
+   "name": "Finalist 1 sits between its two semifinals",
+   "between": [
+    "sf1",
+    "sf2"
+   ],
+   "point": "final1",
+   "axis": "y"
+  },
+  {
+   "name": "Finalist 2 sits between its two semifinals",
+   "between": [
+    "sf3",
+    "sf4"
+   ],
+   "point": "final2",
+   "axis": "y"
+  },
+  {
+   "name": "Champion sits between the finalists",
+   "between": [
+    "final1",
+    "final2"
+   ],
+   "point": "champion1",
+   "axis": "y"
+  }
+ ]
+}

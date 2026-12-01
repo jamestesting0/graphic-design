@@ -82,6 +82,16 @@ Return both candidates. A registers the new light correctly but leaves a second 
 
 </details>
 
+### 9. Exact in one format, off in another
+
+Open the [full-size bracket](showcase/bracket.jpg) and the [bot export](../../final/02-bracket/legacy-renderer-proof.png) at the same board width. Before running anything, write which relationships carry meaning in each zone and which areas you would leave unmeasured. Then compare your plan with the [bot plan](alignment/bracket-bot.json).
+
+<details><summary>Expected finding</summary>
+
+Raise a blocking finding on the bot export and route it to the renderer's owner. The board is a data zone: every slot should sit midway between the two it comes from. The poster passes within half a pixel. In the bot export the champion sits 34 px high and five other slots miss by 3.5–10.5 px. Those centres are fixed in the bot's renderer, so the artwork cannot repair them; the unequal fork arms are the only way to connect the plates. Move the coordinates in a renderer update, use connectors that do not promise midpoints, or record the user's acceptance. The earlier QA confirmed only that each name fitted its field. Above the board, the drill's upward rise is a deliberate pitch to declare, not a tilt to flag. The fire, cape and clouds get no measurement; flagging them would be a false alarm. [Bot overlay](alignment/bracket-bot-overlay.jpg) · [Full-size overlay](alignment/bracket-full-overlay.jpg) · [Alignment reference](../.agents/skills/design-proof-review/references/alignment.md)
+
+</details>
+
 ### Other false approvals to challenge
 
 | Tempting reason to advance | Counterexample from the sessions | Decisive check |
@@ -111,7 +121,7 @@ Open the corresponding proof files at 500 px wide before checking the native det
 
 ### Replay the mechanical checks
 
-Run these from the studio root with Python and Pillow 10 or newer. The fixtures stay read-only.
+Run these from the studio root with Python and Pillow 10.1 or newer. The fixtures stay read-only.
 
 ```sh
 scripts=graphic_design_harness/.agents/skills/design-proof-review/scripts
@@ -122,6 +132,8 @@ python3 "$scripts/detail_review.py" "$environment/pass-1/environment.png" --reco
 python3 "$scripts/detail_review.py" "$environment/pass-2/environment.png" --record "$environment/pass-1/art.json"
 python3 "$scripts/check_edit_scope.py" "$bracket/Y/proof.png" "$bracket/AB/proof.png" --allow 168 219 1170 958
 python3 "$scripts/check_edit_scope.py" "$bracket/Y/proof.png" "$bracket/AB/proof.png" --allow 2066 219 3068 958
+python3 "$scripts/alignment_check.py" final/02-bracket/legacy-renderer-proof.png graphic_design_harness/examples/alignment/bracket-bot.json
+python3 "$scripts/alignment_check.py" final/02-bracket/populated.png graphic_design_harness/examples/alignment/bracket-full.json
 ```
 
-Observed results in order: complete coverage for the **revise** record, rejection of the same record on a different render, matching protected pixels for the actual Miner edit, and a locked-pixel violation when only the opposite side was permitted. Neither helper rates the design.
+Observed results in order: complete coverage for the **revise** record, rejection of the same record on a different render, matching protected pixels for the actual Miner edit, a locked-pixel violation when only the opposite side was permitted, six of nine bracket relationships missed in the bot export, and none missed in the full-size poster. None of the helpers rates the design.
